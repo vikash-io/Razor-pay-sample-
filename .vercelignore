@@ -1,0 +1,8 @@
+.private
+.env*
+.git
+*.sqlite*
+*.pem
+*.test.js
+server.js
+payments.js

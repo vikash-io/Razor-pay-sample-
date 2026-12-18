@@ -1,0 +1,11 @@
+.env
+node_modules/
+.private/
+.env.*
+!.env.example
+*service-account*.json
+
+.vercel/
+.DS_Store
+*.pem
+*.sqlite*
