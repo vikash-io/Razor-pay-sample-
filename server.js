@@ -12,7 +12,7 @@ export async function handle(req,res){
     const path=req.url
     if(req.method==='GET'){
       if(path==='/api/config') return send(200,{preview:!key,live,prices})
-      const type=new Map([['/','text/html'],['/style.css','text/css'],['/app.js','text/javascript']]).get(path)
+      const type=/^\/(about|pricing|terms|privacy|shipping|refunds|contact)\.html$/.test(path)?'text/html':new Map([['/','text/html'],['/style.css','text/css'],['/app.js','text/javascript']]).get(path)
       if(!type)return send(404,{})
       const file=await readFile(new URL('./public'+(path==='/'?'/index.html':path),import.meta.url))
       return res.writeHead(200,{'Content-Type':type+'; charset=utf-8'}).end(file)
